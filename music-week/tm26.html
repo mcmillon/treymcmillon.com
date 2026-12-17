@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 Music Week Recap</title>
+    <title>Music Week Recap 2026</title>
     <style>
         :root {
             --text: #1f2328;
@@ -26,6 +26,9 @@
 
         .wrap { max-width: 980px; margin: 0 auto; padding: 0 32px; }
 
+        /* Header band */
+        .hero { background: #f6f7f8; border-bottom: 1px solid var(--line); }
+
         /* Top bar */
         .topbar {
             display: flex; align-items: center; justify-content: space-between;
@@ -46,10 +49,10 @@
         .topbar a.back:hover { color: var(--accent); }
 
         /* Post header */
-        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-head { padding: 52px 0 28px; max-width: 640px; }
         .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
-        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+        .post-title { font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+        .post-dek { font-style: italic; font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
 
         /* Entries */
         .entry {
@@ -57,6 +60,7 @@
             padding: 32px 0;
             border-top: 1px solid var(--line);
         }
+        main .entry:first-child { border-top: 0; padding-top: 48px; }
         .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
         .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
         .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
@@ -65,10 +69,8 @@
         .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
         .embed { margin-top: 18px; }
+        .playlist { max-width: 680px; margin-top: 0; padding-bottom: 48px; }
         .embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
-        .embed .fallback { font-size: 12px; margin-top: 8px; }
-        .embed .fallback a { color: var(--text-muted); font-weight: 400; }
-        .embed .fallback a:hover { color: var(--accent); }
 
         /* Footer */
         .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; }
@@ -79,13 +81,16 @@
 
         @media (max-width: 760px) {
             .wrap { padding: 0 20px; }
-            .post-head { padding: 36px 0 24px; }
-            .post-title { font-size: 25px; }
+            .post-head { padding: 36px 0 22px; }
+            .post-title { font-size: 28px; }
             .entry { padding: 26px 0; }
+            .playlist { padding-bottom: 32px; }
+            main .entry:first-child { padding-top: 32px; }
         }
     </style>
 </head>
 <body>
+    <div class="hero">
     <div class="wrap">
 
         <header class="topbar">
@@ -103,7 +108,7 @@
         </header>
 
             <div class="post-head">
-                <h1 class="post-title">Music Week Recap 2026</h1>
+                <h1 class="post-title">Music Week 2026</h1>
                 <p class="post-dek">Did you kiss?</p>
             </div>
 
@@ -117,7 +122,6 @@
 
     <div class="wrap">
         <main>
-            
             <!-- ===== 1. Slayyyter ===== -->
             <section class="entry">
                 <div>
