@@ -2552,6 +2552,20 @@ tr {
         transform: translateX(24px);
     }
     </style>
+    <style>
+.year-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.year-table th, .year-table td { padding: 10px 6px; border-bottom: 1px solid #dee2e6; text-align: left; vertical-align: middle; }
+.year-table td:nth-child(3), .year-table td:nth-child(4) { vertical-align: top; }
+.year-table th { font-size: 12px; color: #495057; }
+.year-table button { min-height: 32px; padding: 0; border: 0; background: none; color: #212529; font: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-color: #E3836D; cursor: pointer; }
+.year-table a { color: inherit; }
+.year-pick { display: flex; align-items: center; gap: 8px; }
+.year-pick img { width: 52px; height: 52px; object-fit: cover; border-radius: 4px; display: block; }
+.year-ties { font-size: 12px; color: #495057; }
+.year-fallback { display: none; }
+@media (max-width: 768px) { .year-wide { display: none; } }
+@media (max-width: 599px) { #overview .stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; } #overview .stat-card { padding: 12px; } }
+</style>
 </head>
 <body>
     <div class="container">
@@ -2965,6 +2979,9 @@ function loadAlbumsCSV() {
                     console.log("Albums CSV parsing complete, rows:", results.data.length);
                     
                     // Process albums CSV data
+                    window.albumRows = results.data;
+                    if (document.getElementById('year-list')) renderYearList();
+
                     const albumsMap = {};
                     
                     results.data.forEach(row => {
@@ -4286,6 +4303,103 @@ function switchTab(tabName) {
             renderPlaylists();
         }
 
+        function escapeText(value) {
+            const div = document.createElement('div');
+            div.textContent = value || '';
+            return div.innerHTML;
+        }
+ 
+        function showArchivePick() {
+            const rows = globalData.raw.filter(r => r['Track Name']);
+            if (!rows.length) return;
+            const row = rows[Math.floor(Math.random() * rows.length)];
+            const addedBy = (row['Added By'] || '').split('.')
+                .map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(' ');
+            const trackId = encodeURIComponent((row['Track ID'] || '').replace('spotify:track:', ''));
+            document.getElementById('archive-pick').innerHTML = `
+                <div style="font-size: 14px; color: #495057; margin-bottom: 8px;">From the archive, ${extractYearFromAddedAt(row['Added At'])}</div>
+                <a ${trackId ? `href="https://open.spotify.com/track/${trackId}" target="_blank" rel="noopener noreferrer"` : ''} style="display: flex; gap: 14px; align-items: center; color: inherit; text-decoration: none;">
+                    <img src="https://raw.githubusercontent.com/mcmillon/music-week-album-art/main/${trackId}.jpg" alt="" onerror="this.style.display='none';" style="width: 96px; height: 96px; object-fit: cover; border-radius: 4px; flex-shrink: 0;">
+                    <div style="min-width: 0; overflow-wrap: anywhere;">
+                        <div style="font-size: 20px; font-weight: 700;">${escapeText(row['Track Name'])}</div>
+                        <div>${escapeText(row['Artist Name(s)'])}</div>
+                        <div style="color: #495057;">Added by ${escapeText(addedBy)}</div>
+                    </div>
+                </a>`;
+        }
+ 
+        function renderYearList() {
+            const years = {};
+            const newYear = () => ({ tracks: 0, artists: new Map(), songs: new Map(), albums: new Map() });
+            const bump = (map, key, label, id) => {
+                if (!key) return;
+                const item = map.get(key) || { label, id, count: 0 };
+                item.count++;
+                map.set(key, item);
+            };
+            globalData.raw.forEach(row => {
+                const year = extractYearFromAddedAt(row['Added At']);
+                if (year === 'N/A') return;
+                const y = years[year] || (years[year] = newYear());
+                const artist = (row['Artist Name(s)'] || '').trim();
+                const song = (row['Track Name'] || '').trim();
+                y.tracks++;
+                artist.split(/[;,]/).map(a => a.trim()).filter(Boolean).forEach(a => bump(y.artists, a, a));
+                bump(y.songs, song && song + '|' + artist, song, (row['Track ID'] || '').replace('spotify:track:', ''));
+            });
+            // Top album comes from the albums CSV: the album picked most often that year
+            (window.albumRows || []).forEach(row => {
+                const y = years[extractYearFromAddedAt(row['Added At'])];
+                const album = (row['Album Name'] || '').trim();
+                if (y) bump(y.albums, album, album, row['Album ID'] || '');
+            });
+ 
+            const leader = map => {
+                const sorted = [...map.values()].sort((a, b) => b.count - a.count);
+                if (!sorted.length) return null;
+                return { ...sorted[0], ties: sorted.filter(i => i.count === sorted[0].count).length - 1 };
+            };
+            const attr = text => escapeText(text).replace(/"/g, '&quot;');
+            const specialArt = { 'Diamond Jubilee': 'diamond_jubilee.jpg', 'YANDHI (leaks)': 'yandhi_leaks.jpg' };
+            const cover = (item, type) => {
+                if (!item) return '&ndash;';
+                const file = (type === 'album' && specialArt[item.label]) || (item.id ? item.id + '.jpg' : '');
+                const label = attr(item.label);
+                const art = file
+                    ? `<img src="https://raw.githubusercontent.com/mcmillon/music-week-album-art/main/${file}" alt="${label}" title="${label}" loading="lazy" onerror="this.nextElementSibling.style.display='inline'; this.remove();"><span class="year-name year-fallback">${label}</span>`
+                    : `<span>${label}</span>`;
+                const link = item.id
+                    ? `<a href="https://open.spotify.com/${type}/${encodeURIComponent(item.id)}" target="_blank" rel="noopener noreferrer">${art}</a>`
+                    : art;
+                return `<div class="year-pick">${link}<span class="year-name year-wide">${label}</span></div>` +
+                    (item.ties ? `<div class="year-ties">+${item.ties} tied</div>` : '');
+            };
+ 
+            document.getElementById('year-list').innerHTML = `
+                <table class="year-table">
+                    <thead><tr><th>Year</th><th>Top artist</th><th>Top song</th><th>Top album</th></tr></thead>
+                    <tbody>${Object.keys(years).sort((a, b) => b - a).map(year => {
+                        const y = years[year];
+                        const artist = leader(y.artists);
+                        return `<tr>
+                            <td><button type="button" onclick="openArchiveYear('${year}')">${year}</button><div class="year-ties">${y.tracks} tracks</div></td>
+                            <td>${artist ? escapeText(artist.label) : '&ndash;'}${artist && artist.ties ? `<div class="year-ties">+${artist.ties} tied</div>` : ''}</td>
+                            <td>${cover(leader(y.songs), 'track')}</td>
+                            <td>${cover(leader(y.albums), 'album')}</td>
+                        </tr>`;
+                    }).join('')}</tbody>
+                </table>`;
+        }
+ 
+        function openArchiveYear(year) {
+            const tab = document.querySelector('.tab[onclick*="\'tracks\'"]');
+            if (tab) tab.click();
+            const button = document.querySelector(`.filter-btn[onclick="filterTracksByYear('${year}')"]`);
+            if (button) button.click();
+            window.scrollTo(0, 0);
+        }
+
+
         function renderOverview(totalSeconds) {
             const data = globalData.raw;
             const html = `
@@ -4323,35 +4437,17 @@ function switchTab(tabName) {
                     </div>
                 </div>
 
-                <h2 style="margin-bottom: 20px;">Top Artists</h2>
-                <div class="chart-container">
-                    <div class="bar-chart">
-                        ${globalData.artists.slice(0, 10).map(([name, count]) => `
-                            <div class="bar-item">
-                                <div class="bar-label">${name}</div>
-                                <div class="bar-wrapper">
-                                    <div class="bar-fill" style="width: ${(count / globalData.artists[0][1]) * 100}%">${count}</div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
+                <div style="background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 12px; padding: 20px; margin: 24px 0;">
+                    <div id="archive-pick"></div>
+                    <button type="button" onclick="showArchivePick()" style="min-height: 44px; margin-top: 12px; padding: 0 16px; border: 0; border-radius: 8px; background: #E3836D; color: #ffffff; font-weight: 700; cursor: pointer;">Shuffle</button>
                 </div>
-
-                <h2 style="margin-bottom: 20px;">Top Genres</h2>
-                <div class="chart-container">
-                    <div class="bar-chart">
-                        ${globalData.genres.slice(0, 10).map(([name, count]) => `
-                            <div class="bar-item">
-                                <div class="bar-label">${name}</div>
-                                <div class="bar-wrapper">
-                                    <div class="bar-fill" style="width: ${(count / globalData.genres[0][1]) * 100}%">${count}</div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
+ 
+                <h2 style="margin-bottom: 12px;">Pick a year</h2>
+                <div id="year-list"></div>
             `;
             document.getElementById('overview').innerHTML = html;
+                        showArchivePick();
+                        renderYearList();
         }
 
         function renderArtists() {
