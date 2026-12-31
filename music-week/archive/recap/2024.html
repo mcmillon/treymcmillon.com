@@ -46,29 +46,29 @@
         .topbar a.back:hover { color: var(--accent); }
 
         /* Post header */
-        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-head { padding: 32px 0 40px; max-width: 680px; }
         .post-header-image {
             display: block;
             width: 100%;
-            max-width: 480px;
+            max-width: 680px;
             height: auto;
             margin-top: 32px;
             border-radius: 12px;
         }
-        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
-        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-top: 24px; margin-bottom: 12px; }
+        .post-title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
+        .post-dek { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
 
         /* Entries */
         .entry {
             max-width: 680px;
-            padding: 32px 0;
+            padding: 40px 0;
             border-top: 1px solid var(--line);
         }
-        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
         .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
-        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
-        .entry p + p { margin-top: 12px; }
+        .entry p { max-width: 680px; font-size: 16px; line-height: 1.75; color: #33383f; }
+        .entry p + p { margin-top: 16px; }
         .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
         .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -94,13 +94,51 @@
         }
 
         /* Recap-specific content */
-        .entry ul { margin: 14px 0 0 20px; padding: 0; }
-        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry ul { margin: 18px 0 0; padding: 0; }
+        .entry li { font-size: 16px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 6px 0; }
         .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .contributor-badges {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .contributor-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: -4px;
+        }
+        .entry li span.contributor-badge { color: #fff; }
+        .contributor-badge:first-child { margin-left: 0; }
+        .badge-ah { background: #A8D8EA; }
+        .badge-cs { background: #FFAAA5; }
+        .badge-em { background: #A8E6CF; }
+        .badge-fg { background: #A8E6CF; }
+        .badge-gk { background: #F7DC6F; }
+        .badge-gm { background: #FF6B9D; }
+        .badge-jv { background: #45B7D1; }
+        .badge-lh { background: #FFD3B6; }
+        .badge-mv { background: #FF6B6B; }
+        .badge-rd { background: #FFA07A; }
+        .badge-ss { background: #C44569; }
+        .badge-sk { background: #BB8FCE; }
+        .badge-sms { background: #98D8C8; }
+        .badge-wh { background: #98D8C8; }
+        .badge-tm { background: #4ECDC4; }
         .ranked, .album-list { list-style: none; margin-left: 0 !important; }
         .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
         .stats { margin-top: 16px; }
-        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
         .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
         .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
         .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
@@ -147,9 +185,9 @@
   <h2>Favorite Songs</h2>
   <p>We had 3 songs that received 3 tallies — which after a quick check back I don’t think has ever happened. 3 tallies are also the most any song has ever gotten in Music Week.</p>
   <ul class="ranked">
-    <li><strong>Good Luck, Babe!</strong>, Chappell Roan <span>(3 tallies)</span></li>
-    <li><strong>Linger</strong>, Royal Otis <span>(3 tallies)</span></li>
-    <li><strong>Sticky</strong> (feat. GloRilla, Sexxy Red, &amp; Lil Wayne), Tyler, The Creator <span>(3 tallies)</span></li>
+    <li><em>Good Luck, Babe!</em>, Chappell Roan <span>(3 tallies)</span></li>
+    <li><em>Linger</em>, Royal Otis <span>(3 tallies)</span></li>
+    <li><em>Sticky</em> (feat. GloRilla, Sexxy Red, &amp; Lil Wayne), Tyler, The Creator <span>(3 tallies)</span></li>
   </ul>
   <p>After these, we had 18 songs that had 2 tallies. The remaining 294 were included just once.</p>
   <p>Our playlists included 339 total songs — 315 unique. That’s over 100 more songs than 2022 (198 songs). Our songs came from 247 different artists on 285 albums (or singles).</p>
@@ -165,10 +203,10 @@
     <li><strong>This Wasn't Meant For You Anyway</strong>, Lola Young <span>(2 tallies)</span></li>
     <li><strong>Tigers Blood</strong>, Waxahatchee <span>(2 tallies)</span></li>
   </ul>
-  <p>Overall artists-wise, Charli xcx was fairly dominant. She had 7 individual songs between “brat” &amp; “brat and it’s completely different but also still brat” — “Sympathy is a knife” was listed twice (GM &amp; TM) for a total of 8 song tallies. She was listed on 5 playlists total. Again — she also had the fave album with 3 people including “brat”.</p>
+  <p>Overall artists-wise, Charli xcx was fairly dominant. She had 7 individual songs between <strong>brat</strong> &amp; <strong>brat and it’s completely different but also still brat</strong> — <em>Sympathy is a knife</em> was listed twice (GM &amp; TM) for a total of 8 song tallies. She was listed on 5 playlists total. Again — she also had the fave album with 3 people including <strong>brat</strong>.</p>
   <p>After that, Zach Bryan came in second with 6 individual songs (6 song tallies). Waxahatchee had 4 songs (5 song tallies) and Lola Young also had 4 songs (4 song tallies).</p>
-  <p>Several artists technically had multiple features, but they often came with the same artist or were listed that way on a collab album. For example, Metro Boomin was listed as a feature on all songs from “WE DON’T TRUST YOU” &amp; “WE STILL DON’T TRUST YOU,” but it’s a collab album with Future. Similar with Sturgill Simpson and Johnny Blue Skies on “Passage Du Desir.” Tame Impala had 2 features on the Justice album — though not a collab album.</p>
-  <p>The one artist who had multiple features with multiple artists was Kacey Musgraves on “She Calls Me Back,” by Noah Kahan (EM) &amp; “I Remember Everything,” by Zach Bryan (MV). Kacey also had 2 of her own songs listed from Deeper Well (FG &amp; SS).</p>
+  <p>Several artists technically had multiple features, but they often came with the same artist or were listed that way on a collab album. For example, Metro Boomin was listed as a feature on all songs from <strong>WE DON’T TRUST YOU</strong> &amp; <strong>WE STILL DON’T TRUST YOU</strong>, but it’s a collab album with Future. Similar with Sturgill Simpson and Johnny Blue Skies on <strong>Passage Du Desir</strong>. Tame Impala had 2 features on the Justice album — though not a collab album.</p>
+  <p>The one artist who had multiple features with multiple artists was Kacey Musgraves on <em>She Calls Me Back</em>, by Noah Kahan (EM) &amp; <em>I Remember Everything</em>, by Zach Bryan (MV). Kacey also had 2 of her own songs listed from <strong>Deeper Well</strong> (FG &amp; SS).</p>
 </section>
 
 <section class="entry">
@@ -178,17 +216,17 @@
   <p>AH &amp; CS had entirely unique playlists to everyone else.</p>
   <p>MV had the most overlap on her playlist &amp; most of that overlap was with JV. She shared 13 songs total and 7 were with JV. She also overlapped with the most people (FG, GM, JV, SS, TM, &amp; WH).</p>
   <p>GM had the highest tempo (on average) playlist at 131 bpm. WH had the slowest at 112 bpm. Overall average was a solid 121 bpm — which was exactly the average tempo for EM’s playlist.</p>
-  <p>Fastest song was “Something-Anything,” by Pretoria (CS — 194 bpm). Slowest was “i wish i hated you,” by Ariana Grande (JV — 65 bpm).</p>
+  <p>Fastest song was <em>Something-Anything</em>, by Pretoria (CS — 194 bpm). Slowest was <em>i wish i hated you</em>, by Ariana Grande (JV — 65 bpm).</p>
   <p>TM had the most explicit playlist (18 songs). WH had the least (2 songs).</p>
 </section>
 
 <section class="entry">
   <h2>Edge Conditions</h2>
   <dl class="stats">
-    <div><dt>Oldest Track</dt><dd>“Love Supreme,” T-Connection (AH — released 1978)</dd></div>
-    <div><dt>Newest Track</dt><dd>“Lace It (with Eminem &amp; benny blanco),” Juice WRLD (JV — released 11/30/2024)</dd></div>
-    <div><dt>Shortest Track</dt><dd>“Cerca De Ti,” Hermanos Gutiérrez (AH — 1:48)</dd></div>
-    <div><dt>Longest Track</dt><dd>“GAS 3 – 1996,” GAS (FG — 14:28)</dd></div>
+    <div><dt>Oldest Track</dt><dd><em>Love Supreme</em>, T-Connection (<span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span></span> — released 1978)</dd></div>
+    <div><dt>Newest Track</dt><dd><em>Lace It (with Eminem &amp; benny blanco)</em>, Juice WRLD (<span class="contributor-badges"><span class="contributor-badge badge-jv" title="John Verrone">JV</span></span> — released 11/30/2024)</dd></div>
+    <div><dt>Shortest Track</dt><dd><em>Cerca De Ti</em>, Hermanos Gutiérrez (<span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span></span> — 1:48)</dd></div>
+    <div><dt>Longest Track</dt><dd><em>GAS 3 – 1996</em>, GAS (<span class="contributor-badges"><span class="contributor-badge badge-fg" title="Frank Gibase">FG</span></span> — 14:28)</dd></div>
   </dl>
 </section>
 
