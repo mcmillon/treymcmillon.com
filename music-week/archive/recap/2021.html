@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2021 Music Week Recap</title>
+    <style>
+        :root {
+            --text: #1f2328;
+            --text-muted: #6b7280;
+            --line: #e8eaed;
+            --accent: #E3836D;
+            --brand: #DE846C;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+
+        /* Top bar */
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+        .brand-icon {
+            width: 28px; height: 28px; border-radius: 7px;
+            background: var(--brand);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+        .topbar a.back {
+            font-size: 13px; color: var(--text-muted); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .topbar a.back:hover { color: var(--accent); }
+
+        /* Post header */
+        .post-head { padding: 32px 0 40px; max-width: 680px; }
+        .post-header-image {
+            display: block;
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            margin-top: 32px;
+            border-radius: 12px;
+        }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-top: 24px; margin-bottom: 12px; }
+        .post-title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
+        .post-dek { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
+
+        /* Entries */
+        .entry {
+            max-width: 680px;
+            padding: 40px 0;
+            border-top: 1px solid var(--line);
+        }
+        .entry h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
+        .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
+        .entry p { max-width: 680px; font-size: 16px; line-height: 1.75; color: #33383f; }
+        .entry p + p { margin-top: 16px; }
+        .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+        .embed { margin-top: 18px; }
+        .embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+        .embed .fallback { font-size: 12px; margin-top: 8px; }
+        .embed .fallback a { color: var(--text-muted); font-weight: 400; }
+        .embed .fallback a:hover { color: var(--accent); }
+
+        /* Footer */
+        .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; }
+        .foot a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .foot a:hover { color: var(--accent); }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+        @media (max-width: 760px) {
+            .wrap { padding: 0 20px; }
+            .post-head { padding: 36px 0 24px; }
+            .post-header-image { margin-top: 24px; }
+            .post-title { font-size: 25px; }
+            .entry { padding: 26px 0; }
+        }
+
+        /* Recap-specific content */
+        .entry ul { margin: 18px 0 0; padding: 0; }
+        .entry li { font-size: 16px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 6px 0; }
+        .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .contributor-badges {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .contributor-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: -4px;
+        }
+        .entry li span.contributor-badge { color: #fff; }
+        .contributor-badge:first-child { margin-left: 0; }
+        .badge-ah { background: #A8D8EA; }
+        .badge-cs { background: #FFAAA5; }
+        .badge-em { background: #A8E6CF; }
+        .badge-fg { background: #A8E6CF; }
+        .badge-gk { background: #F7DC6F; }
+        .badge-gm { background: #FF6B9D; }
+        .badge-jv { background: #45B7D1; }
+        .badge-lh { background: #FFD3B6; }
+        .badge-mv { background: #FF6B6B; }
+        .badge-rd { background: #FFA07A; }
+        .badge-ss { background: #C44569; }
+        .badge-sk { background: #BB8FCE; }
+        .badge-sms { background: #98D8C8; }
+        .badge-wh { background: #98D8C8; }
+        .badge-tm { background: #4ECDC4; }
+        .ranked, .album-list { list-style: none; margin-left: 0 !important; }
+        .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats { margin-top: 16px; }
+        .stats div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+        .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
+        .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
+        .recs li { break-inside: avoid; padding: 4px 0; }
+        .release-notes li { margin: 10px 0; }
+        .release-notes a { color: var(--accent); text-decoration: none; }
+        .recap-table {
+            width: 100%;
+            margin-top: 16px;
+            border-collapse: collapse;
+            color: #33383f;
+        }
+        .recap-table th, .recap-table td {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.5;
+            vertical-align: top;
+        }
+        .recap-table th { background: #f3f4f6; font-weight: 600; }
+        @media (max-width: 520px) {
+            .stats div { grid-template-columns: 1fr; gap: 2px; }
+            .recs { columns: 1; }
+            .recap-table { display: block; max-width: 100%; overflow-x: auto; }
+            .recap-table th, .recap-table td { padding: 8px; font-size: 13px; white-space: nowrap; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="https://www.treymcmillon.com/music-week/archive">
+                <span class="brand-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </span>
+                <span class="brand-name">Music Week</span>
+            </a>
+            <a class="back" href="https://www.treymcmillon.com/music-week/archive">Archive</a>
+        </header>
+        <main>
+            <div class="post-head">
+                <p class="post-meta">December 24, 2021</p>
+                <h1 class="post-title">Music Week 2021 Recap</h1>
+                <p class="post-dek">The 4th annual FILA Squad Music Week recap.</p>
+            </div>
+
+<section class="entry">
+  <p>Welcome to the 4th annual FILA Squad Music Week recap! Listened to some great playlists and had a blast chatting with everyone about their picks. Now it’s time to take a look at what we liked as a group and how it compares to previous years.</p>
+  <p>I really enjoy doing this every year and listening in on what other people have been bumping — and I hope y’all do too. I’ll keep hosting as long as there’s interest. 🥰</p>
+</section>
+
+<section class="entry">
+  <h2>Scoring</h2>
+  <p>As with last year, the order didn’t matter, just a flat rate point for each time an album, song, or feature was on someone’s list of faves. Scoring is as follows:</p>
+  <dl class="stats">
+    <div><dt>Albums</dt><dd>16 points each</dd></div>
+    <div><dt>Songs</dt><dd>8 points each</dd></div>
+    <div><dt>Features</dt><dd>4 points each</dd></div>
+  </dl>
+</section>
+
+<section class="entry">
+  <h2>Our Faves</h2>
+  <p>Less people ranked albums this year — which is totally cool. Because of this, I made a list of top artists including albums and excluding albums. We’ll get to that later. Last year we had two albums receive 4 mentions. This year one album was listed twice:</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Albums</h2>
+  <table class="recap-table">
+    <thead><tr><th>Rank</th><th>Artist</th><th>Points</th><th>Album</th></tr></thead>
+    <tbody><tr><td>1</td><td>Charlotte Day Wilson</td><td>32</td><td><strong>ALPHA</strong></td></tr></tbody>
+  </table>
+  <p>Me &amp; Anna love this album (pre-ordered the vinyl even). We had two artists whose album was listed, but didn’t have a song or feature on a playlist. Lorde’s <strong>Solar Power</strong> and Katie Pruit’s <strong>Expectations</strong> were faves of Anna’s, but those were the only points those artists received. Anna also listed <strong>The Juicebox</strong> by Emotional Oranges as a top album without putting one of their songs on her playlist. I covered the EO song with <em>Bonafide (feat. Chiiild)</em> on my playlist.</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Songs</h2>
+  <p>So these are all 9 songs that got put on two playlists. After that, literally every song was different, which is pretty cool. In total we made a playlist of 199 songs, so 190 of them are unique. The 9 repeats are:</p>
+  <table class="recap-table">
+    <thead><tr><th>Rank</th><th>Artist</th><th>Points</th><th>Song</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Caroline Polachek</td><td>16</td><td><em>Bunny Is A Rider</em></td></tr>
+      <tr><td></td><td>James Arthur</td><td>16</td><td><em>September</em></td></tr>
+      <tr><td></td><td>Justin Bieber</td><td>16</td><td><em>Peaches (feat. Daniel Caesar &amp; Giveon)</em></td></tr>
+      <tr><td></td><td>Ye</td><td>16</td><td><em>New Again</em></td></tr>
+      <tr><td></td><td>LANY</td><td>16</td><td><em>dancing in the kitchen</em></td></tr>
+      <tr><td></td><td>Majid Jordan</td><td>16</td><td><em>Waves of Blue</em></td></tr>
+      <tr><td></td><td>Olivia Rodrigo</td><td>16</td><td><em>good 4 u</em></td></tr>
+      <tr><td></td><td>Remi Wolf</td><td>16</td><td><em>Liz</em></td></tr>
+      <tr><td></td><td>The Kid LAROI</td><td>16</td><td><em>WITHOUT YOU (with Miley Cyrus)</em></td></tr>
+    </tbody>
+  </table>
+  <p>Even though it’s not her solo song, Miley has managed to continue the streak of having the top song every year since 2019:</p>
+  <ul class="ranked">
+    <li>2019 — <em>Slide Away</em></li>
+    <li>2020 — <em>Midnight Sky</em></li>
+    <li>2021 — <em>WITHOUT YOU (feat. Miley Cyrus)</em></li>
+  </ul>
+  <p>In 2018 the top song was <em>What She Wants</em> by A R I Z O N A.</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Features</h2>
+  <table class="recap-table">
+    <thead><tr><th>Rank</th><th>Artist</th><th>Points</th><th>Songs</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Daniel Caesar</td><td>8</td><td><em>Peaches (feat. Daniel Caesar &amp; Giveon)</em> (x2)</td></tr>
+      <tr><td></td><td>Giveon</td><td>8</td><td><em>Peaches (feat. Daniel Caesar &amp; Giveon)</em> (x2)</td></tr>
+      <tr><td></td><td>SZA</td><td>8</td><td><em>Kiss Me More (feat. SZA)</em>, <em>Coming Back (feat. SZA)</em></td></tr>
+      <tr><td></td><td>Tate McRae</td><td>8</td><td><em>u love u (with Tate McRae)</em>, <em>You</em></td></tr>
+      <tr><td></td><td>Miley Cyrus</td><td>8</td><td><em>WITH YOU (feat. Miley Cyrus)</em> (x2)</td></tr>
+    </tbody>
+  </table>
+  <p>All of these artists (except Miley) were only featured artists. They didn’t have any solo songs or albums. Miley had a song and album on our top lists.</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Artists</h2>
+  <p>Here’s where it gets a little tricky. Of the 7 participants this year, 4 included their top albums. It skews the data a bit to include it, so I’ve made a list including albums and excluding albums.</p>
+  <p><strong>First, with albums:</strong></p>
+  <table class="recap-table">
+    <thead><tr><th>Rank</th><th>Artist</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Charlotte Day Wilson</td><td>48</td></tr>
+      <tr><td></td><td>Ye</td><td>48</td></tr>
+      <tr><td>3</td><td>Jusin Bieber</td><td>44</td></tr>
+      <tr><td>4</td><td>Maroon 5</td><td>40</td></tr>
+      <tr><td></td><td>The Kid LAROI</td><td>40</td></tr>
+    </tbody>
+  </table>
+  <p><strong>And without albums:</strong></p>
+  <table class="recap-table">
+    <thead><tr><th>Rank</th><th>Artist</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>The Kid LAROI</td><td>40</td></tr>
+      <tr><td>2</td><td>Ye</td><td>32</td></tr>
+      <tr><td>3</td><td>Jusin Bieber</td><td>28</td></tr>
+      <tr><td></td><td>Maroon 5</td><td>24</td></tr>
+      <tr><td></td><td>Taylor Swift</td><td>24</td></tr>
+      <tr><td></td><td>Juice WRLD</td><td>24</td></tr>
+    </tbody>
+  </table>
+  <p>JV almost single handedly kept The Kid LAROI in the top artists lists with 4 songs on his playlist (Molly also had one). Charlotte Day Wilson dropped to 11th most popular (tied with a bunch of artists) without albums included.</p>
+  <p>From last year, Juice WRLD stayed in the top 5. Because we were so diverse in our picks, the top artists this year scored way lower than previous years. Last year’s top artist (Taylor Swift) scored 184 using the same metrics as this year.</p>
+</section>
+
+<section class="entry">
+  <h2>Dancing In The Kitchen</h2>
+  <p>Here are some general fun facts in relation to the past 4 years &amp; each other. A little less info to sort through since there’s less overlap, but still some interesting observations.</p>
+</section>
+
+<section class="entry">
+  <h2>Change</h2>
+  <p>Overall we had 215 unique artists (counting features) and 190 unique songs. In 2020 we had 245 unique artists, but also had 10 participants to this year’s 7.</p>
+</section>
+
+<section class="entry">
+  <h2>An Iteration</h2>
+  <p>Last year we had 24 artists who have made appearances every year (2018 - 2020). As of 2021 there are only 4 left:</p>
+  <ul class="ranked">
+    <li>Freddie Gibbs</li>
+    <li>Juice WRLD</li>
+    <li>The Weeknd</li>
+    <li>Young Thug</li>
+  </ul>
+  <p>The Weeknd didn’t have a solo song this year, but was featured on <em>You Right</em> by Doja Cat. I didn’t verify this, but suspect that I’m keeping Young Thug in this list on my own lol.</p>
+</section>
+
+<section class="entry">
+  <h2>All Eyes On Me</h2>
+  <p>Same as last year - Som had the most numbers of features on his playlists with 12 (4 less than last year). Anna, JV, &amp; I had 11 each. Wes and Frank had the least with 4. For the sake of being thorough - Molly’s playlist had 9 features.</p>
+</section>
+
+<section class="entry">
+  <h2>Nothing Else Matters</h2>
+  <p>Anna &amp; Frank both included the same song, but covered by different artists: <em>Nothing Else Matters</em> by Metallica. Frank dug the Phoebe Bridgers cover and Anna (noted as her fave song of the year) shared Miley Cyrus’s version.</p>
+  <p>Frank also included Phoebe’s cover of <em>That Funny Feeling</em> by Bo Burnham.</p>
+</section>
+
+<section class="entry">
+  <h2>Best Friend</h2>
+  <p>Frank &amp; Som had the most unique playlists — both of their playlists were completely unique with no songs that somebody else shared.</p>
+  <p>Molly &amp; JV overlapped the most with five shared between them — they also shared with only each other (adorbs):</p>
+  <ul class="ranked">
+    <li><em>September</em> — James Arthur</li>
+    <li><em>Peaches (feat. Daniel Caesar &amp; Giveon)</em> — Justin Bieber</li>
+    <li><em>dancing in the kitchen</em> — LANY</li>
+    <li><em>good 4 u</em> — Olivia Rodrigo</li>
+    <li><em>WITHOUT YOU (feat. Miley Cyrus)</em> — The Kid LAROI</li>
+  </ul>
+  <p>Anna and I shared two songs:</p>
+  <ul class="ranked">
+    <li><em>Waves of Blue</em> — Majid Jordan</li>
+    <li><em>Liz</em> — Remi Wolf</li>
+  </ul>
+  <p>Wes shared one song with Anna: <em>Bunny Is A Rider</em> — Caroline Polachek.</p>
+  <p>And he also shared one song with me: <em>New Again</em> — Ye.</p>
+</section>
+
+<section class="entry">
+  <h2>FMRN</h2>
+  <p>JV had the most vulgar playlist with 21 songs marked EXPLICIT. Wes had one song on his playlist — <em>All Eyes On Me</em> by Bo Burnham.</p>
+</section>
+
+<section class="entry">
+  <h2>New Again</h2>
+  <p>I used an app called Exportify to scrape the data this year. It happens to include Spotify’s “Audio Features” - the metrics it uses for it’s algorithm (AKA why <em>Meet Me At Our Spot</em> ends up on every playlist). I didn’t get too crazy with this for a few reasons, but here are a few fun takeaways. 👨‍💻 If you’re interested in taking a look at your playlist or the whole data set, let me know - happy to share.</p>
+  <p>Here is a link to <a href="https://developer.spotify.com/documentation/web-api/reference/get-audio-features" target="_blank" rel="noopener noreferrer">Spotify’s API that defines each feature</a>. In most cases it's a score between 0 and 1. I’d say take these with a grain of salt (it’s software listening to music) and keep in mind that high/low doesn’t correlate to good/bad - just different.</p>
+  <p>Below are the high and low scores for each of the “Audio Features”:</p>
+  <table class="recap-table">
+    <thead><tr><th>Audio Feature</th><th>High</th><th>Points</th><th>Low</th><th>Points</th></tr></thead>
+    <tbody>
+      <tr><td>Popularity</td><td>JV</td><td>76.67%</td><td>Frank</td><td>49.79%</td></tr>
+      <tr><td>Danceability</td><td>Trey</td><td>0.704</td><td>Frank</td><td>0.527</td></tr>
+      <tr><td>Energy</td><td>Sommy</td><td>0.653</td><td>Wes</td><td>0.557</td></tr>
+      <tr><td>Loudness</td><td>Molly</td><td>-6.196 dB</td><td>Wes</td><td>-9.035 dB</td></tr>
+      <tr><td>Mode (major key)</td><td>JV</td><td>28 songs</td><td>Sommy &amp; Trey (Tie)</td><td>11 songs</td></tr>
+      <tr><td>Speechiness</td><td>Trey</td><td>0.152</td><td>Anna</td><td>0.060</td></tr>
+      <tr><td>Acousticness</td><td>Frank</td><td>0.322</td><td>Trey</td><td>0.188</td></tr>
+      <tr><td>Instrumentalness</td><td>Frank</td><td>0.213</td><td>Molly &amp; JV (Tie)</td><td>0.000</td></tr>
+      <tr><td>Liveness</td><td>Frank</td><td>0.213</td><td>Wes</td><td>0.121</td></tr>
+      <tr><td>Valence (happiness)</td><td>Sommy</td><td>0.555</td><td>Frank</td><td>0.456</td></tr>
+      <tr><td>Tempo</td><td>Frank</td><td>125 BPM</td><td>Molly</td><td>109 BPM</td></tr>
+    </tbody>
+  </table>
+  <p>Exportify also included the tagged genres for each song on our playlists. Here are a few fun ones:</p>
+  <table class="recap-table">
+    <thead><tr><th>Participant</th><th>Genre</th><th></th><th>Genre</th></tr></thead>
+    <tbody>
+      <tr><td>Molly</td><td>Bedroom Soul</td><td>+</td><td>Neo Mellow</td></tr>
+      <tr><td>Frank</td><td>Small Room</td><td>+</td><td>Folktronica</td></tr>
+      <tr><td>Wes</td><td>Dark Disco</td><td>+</td><td>Filter House</td></tr>
+      <tr><td>Anna</td><td>Post-Teen Pop</td><td>+</td><td>Indie Poptimism</td></tr>
+      <tr><td>Sommy</td><td>Bongo Flava</td><td>+</td><td>Electroclash</td></tr>
+      <tr><td>Trey</td><td>Escape Room</td><td>+</td><td>Vapor Soul</td></tr>
+      <tr><td>JV</td><td>Trap Queen</td><td>+</td><td>Glitchcore</td></tr>
+    </tbody>
+  </table>
+  <p>Till next year — cheers! 🍻<br>— Trey</p>
+</section>
+
+        </main>
+        <footer class="foot">
+            <a href="https://www.treymcmillon.com/music-week/archive">Back to the archive</a>
+        </footer>
+    </div>
+</body>
+</html>
