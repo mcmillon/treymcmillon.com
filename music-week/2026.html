@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Music Week Recap</title>
+    <style>
+        :root {
+            --text: #1f2328;
+            --text-muted: #6b7280;
+            --line: #e8eaed;
+            --accent: #E3836D;
+            --brand: #DE846C;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+
+        /* Top bar */
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+        .brand-icon {
+            width: 28px; height: 28px; border-radius: 7px;
+            background: var(--brand);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+        .topbar a.back {
+            font-size: 13px; color: var(--text-muted); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .topbar a.back:hover { color: var(--accent); }
+
+        /* Post header */
+        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-header-image {
+            display: block;
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            margin-top: 32px;
+            border-radius: 12px;
+        }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+
+        /* Entries */
+        .entry {
+            max-width: 680px;
+            padding: 32px 0;
+            border-top: 1px solid var(--line);
+        }
+        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
+        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
+        .entry p + p { margin-top: 12px; }
+        .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+        .embed { margin-top: 18px; }
+        .embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+        .embed .fallback { font-size: 12px; margin-top: 8px; }
+        .embed .fallback a { color: var(--text-muted); font-weight: 400; }
+        .embed .fallback a:hover { color: var(--accent); }
+
+        /* Footer */
+        .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; }
+        .foot a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .foot a:hover { color: var(--accent); }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+        @media (max-width: 760px) {
+            .wrap { padding: 0 20px; }
+            .post-head { padding: 36px 0 24px; }
+            .post-header-image { margin-top: 24px; }
+            .post-title { font-size: 25px; }
+            .entry { padding: 26px 0; }
+        }
+
+        /* Recap-specific content */
+        .entry ul { margin: 14px 0 0 20px; padding: 0; }
+        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .ranked, .album-list { list-style: none; margin-left: 0 !important; }
+        .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats { margin-top: 16px; }
+        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+        .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
+        .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
+        .recs li { break-inside: avoid; padding: 4px 0; }
+        .release-notes li { margin: 10px 0; }
+        .release-notes a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 520px) {
+            .stats div { grid-template-columns: 1fr; gap: 2px; }
+            .recs { columns: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="https://www.treymcmillon.com/music-week/archive">
+                <span class="brand-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </span>
+                <span class="brand-name">Music Week</span>
+            </a>
+            <a class="back" href="https://www.treymcmillon.com/music-week/archive">Archive</a>
+        </header>
+        <main>
+            <div class="post-head">
+                <p class="post-meta">December 2026</p>
+                <h1 class="post-title">2026 Music Week Recap</h1>
+                <p class="post-dek">Happy New Year's Eve, y'all!</p>
+                <img class="post-header-image" src="https://raw.githubusercontent.com/mcmillon/music-week-archive/main/blog/mw-26.jpg" alt="2026 Music Week recap">
+            </div>
+            
+<section class="entry">
+  <h2>Favorite Songs</h2>
+  <p>This year there was one clear favorite, a song so catchy and chart-topping that I must have been right when I said she was the monoculture. Nicole Kidman, ADÉLA (WH | AH | LH | JV) was placed on 4 playlists. ADÉLA also had one song (Ain’t in LA) on Ryan’s playlist, making her the most widespread artist. After that, we had a whopping 12 songs added by 2 people each:</p>
+  <ul class="ranked">
+    <li><strong>Bottle</strong>, Remi Wolf <span>(MV | TM)</span></li>
+    <li><strong>brand new chanel$</strong>, Slayyyter <span>(AH | FG)</span></li>
+    <li><strong>Do You Like That, Baby?</strong>, Baby Nova <span>(TM | AH)</span></li>
+    <li><strong>Flower In A Hurricane</strong>, Justice <span>(JV | FG)</span></li>
+    <li><strong>Freakin’ Out</strong>, Dexter and The Moonrocks <span>(GK | TM)</span></li>
+    <li><strong>Funeral</strong>, Ashe <span>(MV | SS)</span></li>
+    <li><strong>Hit the Wall</strong>, Gracie Abrams <span>(MV | JV)</span></li>
+    <li><strong>iloveitiloveitiloveit</strong>, Bella Kay <span>(MV | JV)</span></li>
+    <li><strong>Janice STFU</strong>, Drake <span>(SK | RD)</span></li>
+    <li><strong>Melatonin</strong>, Tinashe <span>(FG | TM)</span></li>
+    <li><strong>The Great Divide</strong>, Noah Kahan <span>(MV | RD)</span></li>
+    <li><strong>you and forever</strong>, Bleachers <span>(GK | SS)</span></li>
+  </ul>
+  <p>A couple of other fun stuff on the songs.</p>
+  <p>Nicole Kidman has a long line of songs written about her by ex-husband Keith Urban, so this isn’t the first time she’s been inspo for a track.</p>
+  <p>Pleasant Surprise, The Blinded Pilots, TM is by my buddy Thomas’s (drums) band and this is their first EP.</p>
+  <p>With a Little Help From My Friends, Joe Cocker, LH is the oldest song on our list. It also features a pre-Led Zeppelin fame Jimmy Page on lead guitar.</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Albums</h2>
+  <p>Another clear fave in the albums category. Slayyyter walked away this year with 3 nods for <strong>WOR$T GIRL IN AMERICA</strong> (AH | FG | TM). After that, Frank &amp; I both put <strong>U</strong> by underscores and then there were no repeat albums.</p>
+  <ul class="album-list">
+    <li><strong>WOR$T GIRL IN AMERICA</strong>, Slayyyter <span>(AH | FG | TM)</span></li>
+    <li><strong>U</strong>, underscores <span>(Frank | Trey)</span></li>
+  </ul>
+  <p>WGIA also had the most individual songs selected from it at 4. Prizefighter, Mumford &amp; Sons; luck… or something, Hilary Duff; and ESTRUS, Trove Lo each had 3.</p>
+  <p>This is the fewest number of overlapping top albums since 2022 (The Loneliest Time, CRJ, AH TM).</p>
+</section>
+
+<section class="entry">
+  <h2>Other Stuff</h2>
+  <p>Gonna sound like a broken record, but Young Thug’s streak lives on as the only artist in every Music Week ever. This year’s scared with Fred Again.. Kept him in the running.</p>
+  <p>Outside of Nicole Kidman, there was very little overlap this year. Molly &amp; John overlapped the most with 2 songs. I shared 1 track each with Anna, Frank, Kling, &amp; MV.</p>
+  <p>Greg Miller was the only person with no overlapping tracks or artists with anyone.</p>
+  <p>On artists, MV &amp; SMS shared the most with 6. Frank &amp; JV technically shared 4, but just from that Flower In A Hurricane by Justice, Tame Impala, SZA, &amp; King Gizzard. I shared 4 with Anna and 3 with Frank.</p>
+  <p>This year’s playlists totaled 350 tracks and 20h 31m. We had 324 artists and 307 albums/singles. This brings the full archive up to 153h 32m 12s (~6.4 days - I think year 10 will get us to a full week of music).</p>
+  <p>Slayyyter had the most appearances with 7 tracks, followed by Don Toliver &amp; Noah Kahan with 6 each. 40% of our tracks featured an artist with more than one song.</p>
+</section>
+
+<section class="entry">
+  <h2>Edge Conditions</h2>
+  <dl class="stats">
+    <div><dt>Oldest Track</dt><dd>With A Little Help From My Friends, Joe Cocker (1969, LH)</dd></div>
+    <div><dt>Newest Track</dt><dd>Motion (with Jack Harlow), BNYX® (12/11/2026, RD)</dd></div>
+    <div><dt>Fastest Track</dt><dd>Cigarette, Joji (220 BPM, GK)</dd></div>
+    <div><dt>Slowest Track</dt><dd>Eat You Alive, So So Modern (75 BPM, RD)</dd></div>
+    <div><dt>Longest Track</dt><dd>Dark And Long - Dark Train, Underworld (10m54s, WH)</dd></div>
+    <div><dt>Shortest Track</dt><dd>RAN OFF, Cochise (1m42s, RD)</dd></div>
+  </dl>
+</section>
+
+<section class="entry">
+  <h2>Playlist Recs</h2>
+  <ul class="recs">
+    <li>Dr. Hoffman — <a href="https://open.spotify.com/search/iced%20matcha%20dreams/playlists" target="_blank" rel="noopener noreferrer"><strong>iced matcha dreams</strong></a> 💫</li>
+    <li>Klingaling — <a href="https://open.spotify.com/search/Varsity%20Bars/playlists" target="_blank" rel="noopener noreferrer"><strong>Varsity Bars</strong></a></li>
+    <li>Liz — <a href="https://open.spotify.com/search/The%20Roller%20Rink/playlists" target="_blank" rel="noopener noreferrer"><strong>The Roller Rink</strong></a></li>
+    <li>Gweg — <a href="https://open.spotify.com/search/golden%20hour/playlists" target="_blank" rel="noopener noreferrer"><strong>golden hour</strong></a></li>
+    <li>Frank — <a href="https://open.spotify.com/search/Spindle/playlists" target="_blank" rel="noopener noreferrer"><strong>Spindle</strong></a></li>
+    <li>RD — <a href="https://open.spotify.com/search/Pop%20Frequency/playlists" target="_blank" rel="noopener noreferrer"><strong>Pop Frequency</strong></a></li>
+    <li>Dr. Scott — <a href="https://open.spotify.com/search/Pop%20Sauce/playlists" target="_blank" rel="noopener noreferrer"><strong>Pop Sauce</strong></a></li>
+    <li>MV — <a href="https://open.spotify.com/search/Pop%20Music%20Video%20Hits/playlists" target="_blank" rel="noopener noreferrer"><strong>Pop Music Video Hits</strong></a></li>
+    <li>Wes — <a href="https://open.spotify.com/search/High%20Rollers/playlists" target="_blank" rel="noopener noreferrer"><strong>High Rollers</strong></a></li>
+    <li>JV — <a href="https://open.spotify.com/search/Academic%20Comeback/playlists" target="_blank" rel="noopener noreferrer"><strong>Academic Comeback</strong></a></li>
+    <li>Somdog — <a href="https://open.spotify.com/search/supermoon/playlists" target="_blank" rel="noopener noreferrer"><strong>supermoon</strong></a></li>
+    <li>Trey — <a href="https://open.spotify.com/search/RADAR%20US/playlists" target="_blank" rel="noopener noreferrer"><strong>RADAR US</strong></a></li>
+  </ul>
+</section>
+
+<section class="entry">
+  <h2>Archive Release Notes</h2>
+  <ul class="release-notes">
+    <li>Revised the Archive URL to: <a href="https://www.treymcmillon.com/music-week/archive" target="_blank" rel="noopener noreferrer">https://www.treymcmillon.com/music-week/archive</a></li>
+    <li>Fixed an issue with the duration parameter of 25 tracks presenting as dates instead of numbers</li>
+    <li>Fixed an issue with the streak “fire” icon on Contributor badges not counting if the most recent year was included</li>
+    <li>Revised the Overview page</li>
+    <li>Added a link to my blog for top albums</li>
+    <li>Backlogged previous recaps</li>
+  </ul>
+</section>
+
+        </main>
+        <footer class="foot">
+            <a href="https://www.treymcmillon.com/music-week/archive">Back to the archive</a>
+        </footer>
+    </div>
+</body>
+</html>
