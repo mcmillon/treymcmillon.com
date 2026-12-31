@@ -46,29 +46,29 @@
         .topbar a.back:hover { color: var(--accent); }
 
         /* Post header */
-        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-head { padding: 32px 0 40px; max-width: 680px; }
         .post-header-image {
             display: block;
             width: 100%;
-            max-width: 480px;
+            max-width: 680px;
             height: auto;
             margin-top: 32px;
             border-radius: 12px;
         }
-        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
-        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-top: 24px; margin-bottom: 12px; }
+        .post-title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
+        .post-dek { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
 
         /* Entries */
         .entry {
             max-width: 680px;
-            padding: 32px 0;
+            padding: 40px 0;
             border-top: 1px solid var(--line);
         }
-        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
         .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
-        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
-        .entry p + p { margin-top: 12px; }
+        .entry p { max-width: 680px; font-size: 16px; line-height: 1.75; color: #33383f; }
+        .entry p + p { margin-top: 16px; }
         .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
         .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -94,13 +94,51 @@
         }
 
         /* Recap-specific content */
-        .entry ul { margin: 14px 0 0 20px; padding: 0; }
-        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry ul { margin: 18px 0 0; padding: 0; }
+        .entry li { font-size: 16px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 6px 0; }
         .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .contributor-badges {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .contributor-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: -4px;
+        }
+        .entry li span.contributor-badge { color: #fff; }
+        .contributor-badge:first-child { margin-left: 0; }
+        .badge-ah { background: #A8D8EA; }
+        .badge-cs { background: #FFAAA5; }
+        .badge-em { background: #A8E6CF; }
+        .badge-fg { background: #A8E6CF; }
+        .badge-gk { background: #F7DC6F; }
+        .badge-gm { background: #FF6B9D; }
+        .badge-jv { background: #45B7D1; }
+        .badge-lh { background: #FFD3B6; }
+        .badge-mv { background: #FF6B6B; }
+        .badge-rd { background: #FFA07A; }
+        .badge-ss { background: #C44569; }
+        .badge-sk { background: #BB8FCE; }
+        .badge-sms { background: #98D8C8; }
+        .badge-wh { background: #98D8C8; }
+        .badge-tm { background: #4ECDC4; }
         .ranked, .album-list { list-style: none; margin-left: 0 !important; }
         .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
         .stats { margin-top: 16px; }
-        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
         .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
         .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
         .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
@@ -131,52 +169,51 @@
         </header>
         <main>
             <div class="post-head">
+                <img class="post-header-image" src="https://raw.githubusercontent.com/mcmillon/music-week-archive/main/blog/mw-26.jpg" alt="2026 Music Week recap">
                 <p class="post-meta">December 2026</p>
                 <h1 class="post-title">2026 Music Week Recap</h1>
                 <p class="post-dek">Happy New Year's Eve, y'all!</p>
-                <img class="post-header-image" src="https://raw.githubusercontent.com/mcmillon/music-week-archive/main/blog/mw-26.jpg" alt="2026 Music Week recap">
             </div>
             
 <section class="entry">
   <h2>Favorite Songs</h2>
-  <p>This year there was one clear favorite, a song so catchy and chart-topping that I must have been right when I said she was the monoculture. Nicole Kidman, ADÉLA (WH | AH | LH | JV) was placed on 4 playlists. ADÉLA also had one song (Ain’t in LA) on Ryan’s playlist, making her the most widespread artist. After that, we had a whopping 12 songs added by 2 people each:</p>
+  <p>This year there was one clear favorite, a song so catchy and chart-topping that I must have been right when I said she was the monoculture. <em>Nicole Kidman</em>, ADÉLA <span class="contributor-badges"><span class="contributor-badge badge-wh" title="Wes">WH</span><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-lh" title="LH">LH</span><span class="contributor-badge badge-jv" title="JV">JV</span></span> was placed on 4 playlists. ADÉLA also had <em>Ain’t in LA</em> on Ryan’s playlist, making her the most widespread artist. After that, we had a whopping 12 songs added by 2 people each:</p>
   <ul class="ranked">
-    <li><strong>Bottle</strong>, Remi Wolf <span>(MV | TM)</span></li>
-    <li><strong>brand new chanel$</strong>, Slayyyter <span>(AH | FG)</span></li>
-    <li><strong>Do You Like That, Baby?</strong>, Baby Nova <span>(TM | AH)</span></li>
-    <li><strong>Flower In A Hurricane</strong>, Justice <span>(JV | FG)</span></li>
-    <li><strong>Freakin’ Out</strong>, Dexter and The Moonrocks <span>(GK | TM)</span></li>
-    <li><strong>Funeral</strong>, Ashe <span>(MV | SS)</span></li>
-    <li><strong>Hit the Wall</strong>, Gracie Abrams <span>(MV | JV)</span></li>
-    <li><strong>iloveitiloveitiloveit</strong>, Bella Kay <span>(MV | JV)</span></li>
-    <li><strong>Janice STFU</strong>, Drake <span>(SK | RD)</span></li>
-    <li><strong>Melatonin</strong>, Tinashe <span>(FG | TM)</span></li>
-    <li><strong>The Great Divide</strong>, Noah Kahan <span>(MV | RD)</span></li>
-    <li><strong>you and forever</strong>, Bleachers <span>(GK | SS)</span></li>
+    <li><em>Bottle</em>, Remi Wolf <span class="contributor-badges"><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-tm" title="TM">TM</span></span></li>
+    <li><em>brand new chanel$</em>, Slayyyter <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-fg" title="FG">FG</span></span></li>
+    <li><em>Do You Like That, Baby?</em>, Baby Nova <span class="contributor-badges"><span class="contributor-badge badge-tm" title="TM">TM</span><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span></span></li>
+    <li><em>Flower In A Hurricane</em>, Justice <span class="contributor-badges"><span class="contributor-badge badge-jv" title="JV">JV</span><span class="contributor-badge badge-fg" title="FG">FG</span></span></li>
+    <li><em>Freakin’ Out</em>, Dexter and The Moonrocks <span class="contributor-badges"><span class="contributor-badge badge-gk" title="GK">GK</span><span class="contributor-badge badge-tm" title="TM">TM</span></span></li>
+    <li><em>Funeral</em>, Ashe <span class="contributor-badges"><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-ss" title="SS">SS</span></span></li>
+    <li><em>Hit the Wall</em>, Gracie Abrams <span class="contributor-badges"><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-jv" title="JV">JV</span></span></li>
+    <li><em>iloveitiloveitiloveit</em>, Bella Kay <span class="contributor-badges"><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-jv" title="JV">JV</span></span></li>
+    <li><em>Janice STFU</em>, Drake <span class="contributor-badges"><span class="contributor-badge badge-sk" title="SK">SK</span><span class="contributor-badge badge-rd" title="RD">RD</span></span></li>
+    <li><em>Melatonin</em>, Tinashe <span class="contributor-badges"><span class="contributor-badge badge-fg" title="FG">FG</span><span class="contributor-badge badge-tm" title="TM">TM</span></span></li>
+    <li><em>The Great Divide</em>, Noah Kahan <span class="contributor-badges"><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-rd" title="RD">RD</span></span></li>
+    <li><em>you and forever</em>, Bleachers <span class="contributor-badges"><span class="contributor-badge badge-gk" title="GK">GK</span><span class="contributor-badge badge-ss" title="SS">SS</span></span></li>
   </ul>
-  <p>A couple of other fun stuff on the songs.</p>
-  <p>Nicole Kidman has a long line of songs written about her by ex-husband Keith Urban, so this isn’t the first time she’s been inspo for a track.</p>
-  <p>Pleasant Surprise, The Blinded Pilots, TM is by my buddy Thomas’s (drums) band and this is their first EP.</p>
-  <p>With a Little Help From My Friends, Joe Cocker, LH is the oldest song on our list. It also features a pre-Led Zeppelin fame Jimmy Page on lead guitar.</p>
+  <p>A couple other song notes: Nicole Kidman has a long line of songs written about her by ex-husband Keith Urban, so this isn’t the first time she’s been inspiration for a track.</p>
+  <p><em>Pleasant Surprise</em> by The Blinded Pilots <span class="contributor-badges"><span class="contributor-badge badge-tm" title="TM">TM</span></span> is by my buddy Thomas’s band — he plays drums — and this is their first EP.</p>
+  <p><em>With a Little Help From My Friends</em> by Joe Cocker <span class="contributor-badges"><span class="contributor-badge badge-lh" title="LH">LH</span></span> is the oldest song on our list. It also features Jimmy Page on lead guitar, before Led Zeppelin fame.</p>
 </section>
 
 <section class="entry">
   <h2>Favorite Albums</h2>
-  <p>Another clear fave in the albums category. Slayyyter walked away this year with 3 nods for <strong>WOR$T GIRL IN AMERICA</strong> (AH | FG | TM). After that, Frank &amp; I both put <strong>U</strong> by underscores and then there were no repeat albums.</p>
+  <p>Another clear fave in the albums category. Slayyyter walked away this year with 3 nods for <strong>WOR$T GIRL IN AMERICA</strong> <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-fg" title="FG">FG</span><span class="contributor-badge badge-tm" title="TM">TM</span></span>. After that, Frank &amp; I both put <strong>U</strong> by underscores and then there were no repeat albums.</p>
   <ul class="album-list">
-    <li><strong>WOR$T GIRL IN AMERICA</strong>, Slayyyter <span>(AH | FG | TM)</span></li>
-    <li><strong>U</strong>, underscores <span>(Frank | Trey)</span></li>
+    <li><strong>WOR$T GIRL IN AMERICA</strong>, Slayyyter <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-fg" title="FG">FG</span><span class="contributor-badge badge-tm" title="TM">TM</span></span></li>
+    <li><strong>U</strong>, underscores <span class="contributor-badges"><span class="contributor-badge badge-fg" title="Frank">FG</span><span class="contributor-badge badge-tm" title="Trey">TM</span></span></li>
   </ul>
-  <p>WGIA also had the most individual songs selected from it at 4. Prizefighter, Mumford &amp; Sons; luck… or something, Hilary Duff; and ESTRUS, Trove Lo each had 3.</p>
-  <p>This is the fewest number of overlapping top albums since 2022 (The Loneliest Time, CRJ, AH TM).</p>
+  <p><strong>WOR$T GIRL IN AMERICA</strong> also had the most individual songs selected from it at 4. <em>Prizefighter</em> by Mumford &amp; Sons; <em>luck… or something</em> by Hilary Duff; and <em>ESTRUS</em> by Trove Lo each had 3.</p>
+  <p>This is the fewest number of overlapping top albums since 2022 (<strong>The Loneliest Time</strong>, Carly Rae Jepsen; <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-tm" title="TM">TM</span></span>).</p>
 </section>
 
 <section class="entry">
   <h2>Other Stuff</h2>
-  <p>Gonna sound like a broken record, but Young Thug’s streak lives on as the only artist in every Music Week ever. This year’s scared with Fred Again.. Kept him in the running.</p>
+  <p>Gonna sound like a broken record, but Young Thug’s streak lives on as the only artist in every Music Week ever. This year it was a close call with Fred again.. that kept him in the running.</p>
   <p>Outside of Nicole Kidman, there was very little overlap this year. Molly &amp; John overlapped the most with 2 songs. I shared 1 track each with Anna, Frank, Kling, &amp; MV.</p>
   <p>Greg Miller was the only person with no overlapping tracks or artists with anyone.</p>
-  <p>On artists, MV &amp; SMS shared the most with 6. Frank &amp; JV technically shared 4, but just from that Flower In A Hurricane by Justice, Tame Impala, SZA, &amp; King Gizzard. I shared 4 with Anna and 3 with Frank.</p>
+  <p>On artists, MV &amp; SMS shared the most with 6. Frank &amp; JV technically shared 4, but just from <em>Flower In A Hurricane</em> by Justice, Tame Impala, SZA, &amp; King Gizzard. I shared 4 with Anna and 3 with Frank.</p>
   <p>This year’s playlists totaled 350 tracks and 20h 31m. We had 324 artists and 307 albums/singles. This brings the full archive up to 153h 32m 12s (~6.4 days - I think year 10 will get us to a full week of music).</p>
   <p>Slayyyter had the most appearances with 7 tracks, followed by Don Toliver &amp; Noah Kahan with 6 each. 40% of our tracks featured an artist with more than one song.</p>
 </section>
@@ -184,12 +221,12 @@
 <section class="entry">
   <h2>Edge Conditions</h2>
   <dl class="stats">
-    <div><dt>Oldest Track</dt><dd>With A Little Help From My Friends, Joe Cocker (1969, LH)</dd></div>
-    <div><dt>Newest Track</dt><dd>Motion (with Jack Harlow), BNYX® (12/11/2026, RD)</dd></div>
-    <div><dt>Fastest Track</dt><dd>Cigarette, Joji (220 BPM, GK)</dd></div>
-    <div><dt>Slowest Track</dt><dd>Eat You Alive, So So Modern (75 BPM, RD)</dd></div>
-    <div><dt>Longest Track</dt><dd>Dark And Long - Dark Train, Underworld (10m54s, WH)</dd></div>
-    <div><dt>Shortest Track</dt><dd>RAN OFF, Cochise (1m42s, RD)</dd></div>
+    <div><dt>Oldest Track</dt><dd><em>With A Little Help From My Friends</em>, Joe Cocker (1969, <span class="contributor-badges"><span class="contributor-badge badge-lh" title="LH">LH</span></span>)</dd></div>
+    <div><dt>Newest Track</dt><dd><em>Motion (with Jack Harlow)</em>, BNYX® (12/11/2026, <span class="contributor-badges"><span class="contributor-badge badge-rd" title="RD">RD</span></span>)</dd></div>
+    <div><dt>Fastest Track</dt><dd><em>Cigarette</em>, Joji (220 BPM, <span class="contributor-badges"><span class="contributor-badge badge-gk" title="GK">GK</span></span>)</dd></div>
+    <div><dt>Slowest Track</dt><dd><em>Eat You Alive</em>, So So Modern (75 BPM, <span class="contributor-badges"><span class="contributor-badge badge-rd" title="RD">RD</span></span>)</dd></div>
+    <div><dt>Longest Track</dt><dd><em>Dark And Long - Dark Train</em>, Underworld (10m54s, <span class="contributor-badges"><span class="contributor-badge badge-wh" title="Wes">WH</span></span>)</dd></div>
+    <div><dt>Shortest Track</dt><dd><em>RAN OFF</em>, Cochise (1m42s, <span class="contributor-badges"><span class="contributor-badge badge-rd" title="RD">RD</span></span>)</dd></div>
   </dl>
 </section>
 
