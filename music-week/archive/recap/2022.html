@@ -46,29 +46,29 @@
         .topbar a.back:hover { color: var(--accent); }
 
         /* Post header */
-        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-head { padding: 32px 0 40px; max-width: 680px; }
         .post-header-image {
             display: block;
             width: 100%;
-            max-width: 480px;
+            max-width: 680px;
             height: auto;
             margin-top: 32px;
             border-radius: 12px;
         }
-        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
-        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-top: 24px; margin-bottom: 12px; }
+        .post-title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
+        .post-dek { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
 
         /* Entries */
         .entry {
             max-width: 680px;
-            padding: 32px 0;
+            padding: 40px 0;
             border-top: 1px solid var(--line);
         }
-        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
         .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
-        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
-        .entry p + p { margin-top: 12px; }
+        .entry p { max-width: 680px; font-size: 16px; line-height: 1.75; color: #33383f; }
+        .entry p + p { margin-top: 16px; }
         .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
         .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -94,13 +94,51 @@
         }
 
         /* Recap-specific content */
-        .entry ul { margin: 14px 0 0 20px; padding: 0; }
-        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry ul { margin: 18px 0 0; padding: 0; }
+        .entry li { font-size: 16px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 6px 0; }
         .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .contributor-badges {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .contributor-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: -4px;
+        }
+        .entry li span.contributor-badge { color: #fff; }
+        .contributor-badge:first-child { margin-left: 0; }
+        .badge-ah { background: #A8D8EA; }
+        .badge-cs { background: #FFAAA5; }
+        .badge-em { background: #A8E6CF; }
+        .badge-fg { background: #A8E6CF; }
+        .badge-gk { background: #F7DC6F; }
+        .badge-gm { background: #FF6B9D; }
+        .badge-jv { background: #45B7D1; }
+        .badge-lh { background: #FFD3B6; }
+        .badge-mv { background: #FF6B6B; }
+        .badge-rd { background: #FFA07A; }
+        .badge-ss { background: #C44569; }
+        .badge-sk { background: #BB8FCE; }
+        .badge-sms { background: #98D8C8; }
+        .badge-wh { background: #98D8C8; }
+        .badge-tm { background: #4ECDC4; }
         .ranked, .album-list { list-style: none; margin-left: 0 !important; }
         .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
         .stats { margin-top: 16px; }
-        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
         .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
         .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
         .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
@@ -161,32 +199,32 @@
   <ul class="album-list">
     <li><strong>The Loneliest Time</strong>, Carly Rae Jepsen <span>(32 points)</span></li>
   </ul>
-  <p>This is CRJ’s first return to the top album list since her third place finish in 2019 with Dedicated (behind Asylum by A R I Z O N A and MAGDALENE by FKA Twigs).</p>
+  <p>This is CRJ’s first return to the top album list since her third place finish in 2019 with <strong>Dedicated</strong> (behind <strong>Asylum</strong> by A R I Z O N A and <strong>MAGDALENE</strong> by FKA Twigs).</p>
 </section>
 
 <section class="entry">
   <h2>Favorite Songs</h2>
   <p>This year, one song got 3 additions to a playlist. Though Anna added it twice — which speaks to something (but idk what that is). It was also on Greg’s playlist. That song was:</p>
   <ul class="ranked">
-    <li><strong>Sunset</strong>, Caroline Polachek <span>(16 points)</span></li>
+    <li><em>Sunset</em>, Caroline Polachek <span>(16 points)</span></li>
   </ul>
-  <p>This marks the second year in a row that Caroline claims the top song spot (last year she was in a 9-way tie with Bunny Is A Rider).</p>
+  <p>This marks the second year in a row that Caroline claims the top song spot (last year she was in a 9-way tie with <em>Bunny Is A Rider</em>).</p>
   <p>After that, the next top songs (all listed twice) were:</p>
   <ul class="ranked">
-    <li><strong>As It Was</strong>, Harry Styles <span>(16 points)</span></li>
-    <li><strong>Guts</strong>, Augustine <span>(16 points)</span></li>
-    <li><strong>Lavender Haze</strong>, Taylor Swift <span>(16 points)</span></li>
-    <li><strong>Midnight Rain</strong>, Taylor Swift <span>(16 points)</span></li>
+    <li><em>As It Was</em>, Harry Styles <span>(16 points)</span></li>
+    <li><em>Guts</em>, Augustine <span>(16 points)</span></li>
+    <li><em>Lavender Haze</em>, Taylor Swift <span>(16 points)</span></li>
+    <li><em>Midnight Rain</em>, Taylor Swift <span>(16 points)</span></li>
   </ul>
-  <p>She had a quiet year, but this is the first year since 2019 that Miley Cyrus hasn’t entered the top 3. Though she has one song (You - Live) that made it to Molly’s playlist to maintain her streak of inclusion.</p>
+  <p>She had a quiet year, but this is the first year since 2019 that Miley Cyrus hasn’t entered the top 3. Though she has one song (<em>You - Live</em>) that made it to Molly’s playlist to maintain her streak of inclusion.</p>
 </section>
 
 <section class="entry">
   <h2>Favorite Features</h2>
   <ul class="album-list">
     <li><strong>Ed Sheeran</strong> <span>(8 points)</span></li>
-    <li>Call on me — Vianney</li>
-    <li>Bam Bam — Camila Cabello</li>
+    <li><em>Call on me</em> — Vianney</li>
+    <li><em>Bam Bam</em> — Camila Cabello</li>
   </ul>
   <p>Molly had 2 Ed Sheeran features on her playlist, and no other artist had any more features than him.</p>
 </section>
