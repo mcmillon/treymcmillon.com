@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2024 Music Week Recap</title>
+    <style>
+        :root {
+            --text: #1f2328;
+            --text-muted: #6b7280;
+            --line: #e8eaed;
+            --accent: #E3836D;
+            --brand: #DE846C;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap { max-width: 980px; margin: 0 auto; padding: 0 32px; }
+
+        /* Top bar */
+        .topbar {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+        .brand-icon {
+            width: 28px; height: 28px; border-radius: 7px;
+            background: var(--brand);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .brand-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+        .topbar a.back {
+            font-size: 13px; color: var(--text-muted); text-decoration: none;
+            transition: color 0.2s;
+        }
+        .topbar a.back:hover { color: var(--accent); }
+
+        /* Post header */
+        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-header-image {
+            display: block;
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            margin-top: 32px;
+            border-radius: 12px;
+        }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+
+        /* Entries */
+        .entry {
+            max-width: 680px;
+            padding: 32px 0;
+            border-top: 1px solid var(--line);
+        }
+        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
+        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
+        .entry p + p { margin-top: 12px; }
+        .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+        .embed { margin-top: 18px; }
+        .embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+        .embed .fallback { font-size: 12px; margin-top: 8px; }
+        .embed .fallback a { color: var(--text-muted); font-weight: 400; }
+        .embed .fallback a:hover { color: var(--accent); }
+
+        /* Footer */
+        .foot { border-top: 1px solid var(--line); padding: 28px 0 56px; }
+        .foot a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+        .foot a:hover { color: var(--accent); }
+
+        a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+        @media (max-width: 760px) {
+            .wrap { padding: 0 20px; }
+            .post-head { padding: 36px 0 24px; }
+            .post-header-image { margin-top: 24px; }
+            .post-title { font-size: 25px; }
+            .entry { padding: 26px 0; }
+        }
+
+        /* Recap-specific content */
+        .entry ul { margin: 14px 0 0 20px; padding: 0; }
+        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .ranked, .album-list { list-style: none; margin-left: 0 !important; }
+        .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats { margin-top: 16px; }
+        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
+        .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
+        .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
+        .recs li { break-inside: avoid; padding: 4px 0; }
+        .release-notes li { margin: 10px 0; }
+        .release-notes a { color: var(--accent); text-decoration: none; }
+        @media (max-width: 520px) {
+            .stats div { grid-template-columns: 1fr; gap: 2px; }
+            .recs { columns: 1; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="https://www.treymcmillon.com/music-week/archive">
+                <span class="brand-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"></path>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <circle cx="18" cy="16" r="3"></circle>
+                    </svg>
+                </span>
+                <span class="brand-name">Music Week</span>
+            </a>
+            <a class="back" href="https://www.treymcmillon.com/music-week/archive">Archive</a>
+        </header>
+        <main>
+            <div class="post-head">
+                <p class="post-meta">December 2024</p>
+                <h1 class="post-title">2024 Music Week Recap</h1>
+                <p class="post-dek">Happy New Year — I hope you all enjoyed our 7th annual Music Week 2024!</p>
+                <img class="post-header-image" src="https://raw.githubusercontent.com/mcmillon/music-week-archive/main/blog/mw-24.jpg" alt="2024 Music Week recap">
+            </div>
+
+<section class="entry">
+  <p>I have a blast doing this every year and I think the new format worked pretty well. We had the biggest participation and most songs we’ve ever had, so thank you all for joining me!</p>
+  <p>I’ve (once again) adjusted how we score. Just to make sure that I’m never able to go back and compare year-to-year.</p>
+  <p>Firstly — I’ve reviewed songs and albums separately from each other. Previously I gave a weighted score based on albums, songs, and features to rank artists overall. With half the crew including albums and half not, it just makes more sense to not do that. The “scoring” is also a little dubious, so this year I just counted albums, songs, &amp; features separately. “Tally/tallies” refers to how many times the album, song, etc. was included on a list.</p>
+</section>
+            
+<section class="entry">
+  <h2>Favorite Songs</h2>
+  <p>We had 3 songs that received 3 tallies — which after a quick check back I don’t think has ever happened. 3 tallies are also the most any song has ever gotten in Music Week.</p>
+  <ul class="ranked">
+    <li><strong>Good Luck, Babe!</strong>, Chappell Roan <span>(3 tallies)</span></li>
+    <li><strong>Linger</strong>, Royal Otis <span>(3 tallies)</span></li>
+    <li><strong>Sticky</strong> (feat. GloRilla, Sexxy Red, &amp; Lil Wayne), Tyler, The Creator <span>(3 tallies)</span></li>
+  </ul>
+  <p>After these, we had 18 songs that had 2 tallies. The remaining 294 were included just once.</p>
+  <p>Our playlists included 339 total songs — 315 unique. That’s over 100 more songs than 2022 (198 songs). Our songs came from 247 different artists on 285 albums (or singles).</p>
+</section>
+
+<section class="entry">
+  <h2>Favorite Albums</h2>
+  <p>I don’t believe we’ve ever had an album receive 3 tallies either. 2 has been common though and is usually enough to claim the top spot.</p>
+  <ul class="album-list">
+    <li><strong>brat</strong>, Charli xcx <span>(3 tallies)</span></li>
+    <li><strong>Big Ideas</strong>, Remi Wolf <span>(2 tallies)</span></li>
+    <li><strong>Short n' Sweet</strong>, Sabrina Carpenter <span>(2 tallies)</span></li>
+    <li><strong>This Wasn't Meant For You Anyway</strong>, Lola Young <span>(2 tallies)</span></li>
+    <li><strong>Tigers Blood</strong>, Waxahatchee <span>(2 tallies)</span></li>
+  </ul>
+  <p>Overall artists-wise, Charli xcx was fairly dominant. She had 7 individual songs between “brat” &amp; “brat and it’s completely different but also still brat” — “Sympathy is a knife” was listed twice (GM &amp; TM) for a total of 8 song tallies. She was listed on 5 playlists total. Again — she also had the fave album with 3 people including “brat”.</p>
+  <p>After that, Zach Bryan came in second with 6 individual songs (6 song tallies). Waxahatchee had 4 songs (5 song tallies) and Lola Young also had 4 songs (4 song tallies).</p>
+  <p>Several artists technically had multiple features, but they often came with the same artist or were listed that way on a collab album. For example, Metro Boomin was listed as a feature on all songs from “WE DON’T TRUST YOU” &amp; “WE STILL DON’T TRUST YOU,” but it’s a collab album with Future. Similar with Sturgill Simpson and Johnny Blue Skies on “Passage Du Desir.” Tame Impala had 2 features on the Justice album — though not a collab album.</p>
+  <p>The one artist who had multiple features with multiple artists was Kacey Musgraves on “She Calls Me Back,” by Noah Kahan (EM) &amp; “I Remember Everything,” by Zach Bryan (MV). Kacey also had 2 of her own songs listed from Deeper Well (FG &amp; SS).</p>
+</section>
+
+<section class="entry">
+  <h2>Other Stuff</h2>
+  <p>In 2022 we had three artists remaining who had been listed every year since we began in 2018: Freddie Gibbs, The Weeknd, &amp; Young Thug. They were all included again this year, but I went back to 2023 to double check and neither Freddie nor Abel made the lists last year.</p>
+  <p>Which leaves the icon (and recently free, but not in Atlanta) Mr. Jeffery “Young Thug” Williams as the only artist to be included in every Music Week ever.</p>
+  <p>AH &amp; CS had entirely unique playlists to everyone else.</p>
+  <p>MV had the most overlap on her playlist &amp; most of that overlap was with JV. She shared 13 songs total and 7 were with JV. She also overlapped with the most people (FG, GM, JV, SS, TM, &amp; WH).</p>
+  <p>GM had the highest tempo (on average) playlist at 131 bpm. WH had the slowest at 112 bpm. Overall average was a solid 121 bpm — which was exactly the average tempo for EM’s playlist.</p>
+  <p>Fastest song was “Something-Anything,” by Pretoria (CS — 194 bpm). Slowest was “i wish i hated you,” by Ariana Grande (JV — 65 bpm).</p>
+  <p>TM had the most explicit playlist (18 songs). WH had the least (2 songs).</p>
+</section>
+
+<section class="entry">
+  <h2>Edge Conditions</h2>
+  <dl class="stats">
+    <div><dt>Oldest Track</dt><dd>“Love Supreme,” T-Connection (AH — released 1978)</dd></div>
+    <div><dt>Newest Track</dt><dd>“Lace It (with Eminem &amp; benny blanco),” Juice WRLD (JV — released 11/30/2024)</dd></div>
+    <div><dt>Shortest Track</dt><dd>“Cerca De Ti,” Hermanos Gutiérrez (AH — 1:48)</dd></div>
+    <div><dt>Longest Track</dt><dd>“GAS 3 – 1996,” GAS (FG — 14:28)</dd></div>
+  </dl>
+</section>
+
+<section class="entry">
+  <h2>Playlist Recs</h2>
+  <p>Here are the Spotify playlists recommended for each curated list, in case you’re looking for more similar music.</p>
+  <ul class="recs">
+    <li>Anna — <a href="https://open.spotify.com/search/Rockin'%20Vibes/playlists" target="_blank" rel="noopener noreferrer"><strong>Rockin' Vibes</strong></a></li>
+    <li>Sandhage — <a href="https://open.spotify.com/search/License%20to%20Chill/playlists" target="_blank" rel="noopener noreferrer"><strong>License to Chill</strong></a></li>
+    <li>Matlock — <a href="https://open.spotify.com/search/Viral%20Hits/playlists" target="_blank" rel="noopener noreferrer"><strong>Viral Hits</strong></a></li>
+    <li>Frank — <a href="https://open.spotify.com/search/Noisy/playlists" target="_blank" rel="noopener noreferrer"><strong>Noisy</strong></a></li>
+    <li>Klingshirn — <a href="https://open.spotify.com/search/Marrow/playlists" target="_blank" rel="noopener noreferrer"><strong>Marrow</strong></a></li>
+    <li>Greg — <a href="https://open.spotify.com/search/Indie%20Frequency/playlists" target="_blank" rel="noopener noreferrer"><strong>Indie Frequency</strong></a></li>
+    <li>JV — <a href="https://open.spotify.com/search/Mood%20Booster/playlists" target="_blank" rel="noopener noreferrer"><strong>Mood Booster</strong></a></li>
+    <li>Molly — <a href="https://open.spotify.com/search/Daily%20Lift/playlists" target="_blank" rel="noopener noreferrer"><strong>Daily Lift</strong></a></li>
+    <li>Sommy — <a href="https://open.spotify.com/search/Top%20Gaming%20Tracks/playlists" target="_blank" rel="noopener noreferrer"><strong>Top Gaming Tracks</strong></a></li>
+    <li>Shelby — <a href="https://open.spotify.com/search/Lazy%20Afternoon/playlists" target="_blank" rel="noopener noreferrer"><strong>Lazy Afternoon</strong></a></li>
+    <li>Trey — <a href="https://open.spotify.com/search/RapCaviar/playlists" target="_blank" rel="noopener noreferrer"><strong>RapCaviar</strong></a></li>
+    <li>Wes — <a href="https://open.spotify.com/search/Iconic%20Music%20Videos/playlists" target="_blank" rel="noopener noreferrer"><strong>Iconic Music Videos</strong></a></li>
+  </ul>
+  <p>Cheer y’all — see you for MW25!<br>Trey</p>
+</section>
+
+
+        </main>
+        <footer class="foot">
+            <a href="https://www.treymcmillon.com/music-week/archive">Back to the archive</a>
+        </footer>
+    </div>
+</body>
+</html>
