@@ -2569,7 +2569,6 @@ tr {
     #overview .stat-card { padding: 12px; }
     .year-table th { text-align: center; }
     .year-table th, .year-table td { padding-left: 3px; padding-right: 3px; }
-    .year-table td:first-child .year-ties { font-size: 10px; white-space: nowrap; }
 }
 </style>
 </head>
@@ -4339,7 +4338,7 @@ function switchTab(tabName) {
  
         function renderYearList() {
             const years = {};
-            const newYear = () => ({ tracks: 0, artists: new Map(), songs: new Map(), albums: new Map() });
+            const newYear = () => ({ artists: new Map(), songs: new Map(), albums: new Map() });
             const bump = (map, key, label, id) => {
                 if (!key) return;
                 const item = map.get(key) || { label, id, count: 0 };
@@ -4352,7 +4351,6 @@ function switchTab(tabName) {
                 const y = years[year] || (years[year] = newYear());
                 const artist = (row['Artist Name(s)'] || '').trim();
                 const song = (row['Track Name'] || '').trim();
-                y.tracks++;
                 artist.split(/[;,]/).map(a => a.trim()).filter(Boolean).forEach(a => bump(y.artists, a, a));
                 bump(y.songs, song && song + '|' + artist, song, (row['Track ID'] || '').replace('spotify:track:', ''));
             });
@@ -4391,7 +4389,7 @@ function switchTab(tabName) {
                         const y = years[year];
                         const artist = leader(y.artists);
                         return `<tr>
-                            <td><button type="button" onclick="openArchiveYear('${year}')">${year}</button><div class="year-ties">${y.tracks} tracks</div></td>
+                            <td><button type="button" onclick="openArchiveYear('${year}')">${year}</button></td>
                             <td>${artist ? escapeText(artist.label) : '&ndash;'}${artist && artist.ties ? `<div class="year-ties">+${artist.ties} tied</div>` : ''}</td>
                             <td>${cover(leader(y.songs), 'track')}</td>
                             <td>${cover(leader(y.albums), 'album')}</td>
