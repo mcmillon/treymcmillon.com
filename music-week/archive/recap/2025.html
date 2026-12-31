@@ -46,29 +46,29 @@
         .topbar a.back:hover { color: var(--accent); }
 
         /* Post header */
-        .post-head { padding: 56px 0 36px; max-width: 640px; }
+        .post-head { padding: 32px 0 40px; max-width: 680px; }
         .post-header-image {
             display: block;
             width: 100%;
-            max-width: 480px;
+            max-width: 680px;
             height: auto;
             margin-top: 32px;
             border-radius: 12px;
         }
-        .post-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
-        .post-title { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
-        .post-dek { font-size: 16px; line-height: 1.55; color: var(--text-muted); margin-top: 10px; }
+        .post-meta { font-size: 13px; color: var(--text-muted); margin-top: 24px; margin-bottom: 12px; }
+        .post-title { font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; }
+        .post-dek { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-top: 12px; }
 
         /* Entries */
         .entry {
             max-width: 680px;
-            padding: 32px 0;
+            padding: 40px 0;
             border-top: 1px solid var(--line);
         }
-        .entry h2 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+        .entry h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; margin-bottom: 16px; }
         .entry .artist { font-size: 13px; color: var(--text-muted); margin: 2px 0 12px; }
-        .entry p { font-size: 15px; line-height: 1.65; color: #33383f; }
-        .entry p + p { margin-top: 12px; }
+        .entry p { max-width: 680px; font-size: 16px; line-height: 1.75; color: #33383f; }
+        .entry p + p { margin-top: 16px; }
         .entry a { color: var(--accent); text-decoration: none; font-weight: 500; }
         .entry a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
@@ -94,13 +94,46 @@
         }
 
         /* Recap-specific content */
-        .entry ul { margin: 14px 0 0 20px; padding: 0; }
-        .entry li { font-size: 15px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 4px 0; }
+        .entry ul { margin: 18px 0 0; padding: 0; }
+        .entry li { font-size: 16px; line-height: 1.65; color: #33383f; padding-left: 4px; margin: 6px 0; }
         .entry li span { color: var(--text-muted); white-space: nowrap; }
+        .contributor-badges {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .contributor-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            line-height: 1;
+            font-weight: 700;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: -4px;
+        }
+        .entry li span.contributor-badge { color: #fff; }
+        .contributor-badge:first-child { margin-left: 0; }
+        .badge-ah { background: #A8D8EA; }
+        .badge-gm { background: #FF6B9D; }
+        .badge-fg { background: #A8E6CF; }
+        .badge-gk { background: #F7DC6F; }
+        .badge-rd { background: #FFA07A; }
+        .badge-mv { background: #FF6B6B; }
+        .badge-wh { background: #98D8C8; }
+        .badge-tm { background: #4ECDC4; }
+        .badge-jv { background: #45B7D1; }
+        .badge-ss { background: #C44569; }
         .ranked, .album-list { list-style: none; margin-left: 0 !important; }
         .ranked li, .album-list li { padding: 5px 0; border-bottom: 1px solid #f1f2f4; }
         .stats { margin-top: 16px; }
-        .stats div { display: grid; grid-template-columns: 130px 1fr; gap: 14px; padding: 9px 0; border-bottom: 1px solid #f1f2f4; }
+        .stats div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f2f4; }
         .stats dt { color: var(--text-muted); font-size: 13px; font-weight: 600; }
         .stats dd { font-size: 15px; line-height: 1.5; color: #33383f; }
         .recs { columns: 2; column-gap: 32px; list-style: none; margin-left: 0 !important; }
@@ -141,26 +174,26 @@
   <h2>Favorite Songs</h2>
   <p>Same as last year, we had 3 songs tied for 1st place, each finishing with 3 tallies. Our top 3 this year:</p>
   <ul class="ranked">
-    <li><strong>Relationships</strong>, HAIM <span>(AH | GM | FG)</span></li>
-    <li><strong>Man I Need</strong>, Olivia Dean <span>(GK | RD | MV)</span></li>
-    <li><strong>Ah Shit, Ah Fuck</strong>, South Mouth <span>(FG | WH | TM)</span></li>
+    <li><em>Relationships</em>, HAIM <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-gm" title="Greg Miller">GM</span><span class="contributor-badge badge-fg" title="Frank Gibase">FG</span></span></li>
+    <li><em>Man I Need</em>, Olivia Dean <span class="contributor-badges"><span class="contributor-badge badge-gk" title="Greg Klingshirn">GK</span><span class="contributor-badge badge-rd" title="Ryan Davis">RD</span><span class="contributor-badge badge-mv" title="MV">MV</span></span></li>
+    <li><em>Ah Shit, Ah Fuck</em>, South Mouth <span class="contributor-badges"><span class="contributor-badge badge-fg" title="Frank Gibase">FG</span><span class="contributor-badge badge-wh" title="Wes Herr">WH</span><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span></li>
   </ul>
   <p>I’ll finally shed some light on this year’s unlikely inclusion of the raunchily named “South Mouth”. Their IG describes them as “an aggressively sexy Hillbilly Blues-Punk band from Louisville, KY,” and I can’t disagree. They’re just some dudes that Frank, Kling, Wes, &amp; I met outside a dive bar in the Lou that wanted to bum cigs off us. But rules are rules, and this previously unknown band has been put on the map. They enter the pantheon of Music Week lore alongside the likes of Taylor Swift, Miley Cyrus, &amp; Tyler the Creator.</p>
-  <p>Tied for 2nd, we had 15 songs added by 2 different people with the only repeat artist being Olivia Dean — “So Easy (To Fall In Love)” (SS | MV).</p>
+  <p>Tied for 2nd, we had 15 songs added by 2 different people with the only repeat artist being Olivia Dean — <em>So Easy (To Fall In Love)</em> <span class="contributor-badges"><span class="contributor-badge badge-ss" title="Sam Sin">SS</span><span class="contributor-badge badge-mv" title="MV">MV</span></span>.</p>
 </section>
 
 <section class="entry">
   <h2>Favorite Albums</h2>
-  <p><strong>The Life of a Showgirl</strong> was the fave album this year with 4 adds (SS | RD | MV | JV). <strong>LUX</strong> was a close second with 3 (AH | FG | TM), and then we had 8 albums with 2 nods:</p>
+  <p><strong>The Life of a Showgirl</strong> was the fave album this year with 4 adds <span class="contributor-badges"><span class="contributor-badge badge-ss" title="Sam Sin">SS</span><span class="contributor-badge badge-rd" title="Ryan Davis">RD</span><span class="contributor-badge badge-mv" title="MV">MV</span><span class="contributor-badge badge-jv" title="John Verrone">JV</span></span>. <strong>LUX</strong> was a close second with 3 <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-fg" title="Frank Gibase">FG</span><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span>, and then we had 8 albums with 2 nods:</p>
   <ul class="album-list">
-    <li><strong>lost americana</strong>, mgk <span>(AH | JV)</span></li>
-    <li><strong>I quit</strong>, HAIM <span>(AH | SS)</span></li>
-    <li><strong>choke enough</strong>, Oklou <span>(AH | TM)</span></li>
-    <li><strong>Ego Death At A Bachelorette Party</strong>, Hayley Williams <span>(AH | TM)</span></li>
-    <li><strong>.(...)</strong>, Kesha <span>(AH | RD)</span></li>
-    <li><strong>Who’s the Clown?</strong>, Audrey Hobert <span>(AH | GK)</span></li>
-    <li><strong>SABLE, fABLE</strong>, Bon Iver <span>(SS | TM)</span></li>
-    <li><strong>SWAG II</strong>, Justin Bieber <span>(RD | JV)</span></li>
+    <li><strong>lost americana</strong>, mgk <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-jv" title="John Verrone">JV</span></span></li>
+    <li><strong>I quit</strong>, HAIM <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-ss" title="Sam Sin">SS</span></span></li>
+    <li><strong>choke enough</strong>, Oklou <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span></li>
+    <li><strong>Ego Death At A Bachelorette Party</strong>, Hayley Williams <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span></li>
+    <li><strong>.(...)</strong>, Kesha <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-rd" title="Ryan Davis">RD</span></span></li>
+    <li><strong>Who’s the Clown?</strong>, Audrey Hobert <span class="contributor-badges"><span class="contributor-badge badge-ah" title="Anna Hoffman">AH</span><span class="contributor-badge badge-gk" title="Greg Klingshirn">GK</span></span></li>
+    <li><strong>SABLE, fABLE</strong>, Bon Iver <span class="contributor-badges"><span class="contributor-badge badge-ss" title="Sam Sin">SS</span><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span></li>
+    <li><strong>SWAG II</strong>, Justin Bieber <span class="contributor-badges"><span class="contributor-badge badge-rd" title="Ryan Davis">RD</span><span class="contributor-badge badge-jv" title="John Verrone">JV</span></span></li>
   </ul>
   <p>Of Anna’s top 10 albums, 7 of them appear on this list.</p>
   <p>This is Taylor’s 5th album to hit the MW Archive, the most of any artist as far as I could tell. Several artists have 4 albums, including artists added this year, Justin Bieber &amp; Ariana Grande.</p>
@@ -178,12 +211,12 @@
 <section class="entry">
   <h2>Edge Conditions</h2>
   <dl class="stats">
-    <div><dt>Oldest Track</dt><dd>“Emotions,” Brenda Lee (1961, WH)</dd></div>
-    <div><dt>Newest Track</dt><dd>“Reload,” LYVIA (12/17/2025, JV) — JV’s playlist dropped 12/19/2025</dd></div>
-    <div><dt>Fastest Track</dt><dd>“from me to u (feat. Poppy),” BABYMETAL (200 BPM, WH)</dd></div>
-    <div><dt>Slowest Track</dt><dd>“Chains of Love,” Charli xcx (68 BPM, GK)</dd></div>
-    <div><dt>Longest Track</dt><dd>“New Threats From The Soul,” Ryan Davis &amp; the Roadhouse Band (9m21s, FG)</dd></div>
-    <div><dt>Shortest Track</dt><dd>“Coffee In The Morning,” Wet (1m23s, TM)</dd></div>
+    <div><dt>Oldest Track</dt><dd><em>Emotions</em>, Brenda Lee (1961, <span class="contributor-badges"><span class="contributor-badge badge-wh" title="Wes Herr">WH</span></span>)</dd></div>
+    <div><dt>Newest Track</dt><dd><em>Reload</em>, LYVIA (12/17/2025, <span class="contributor-badges"><span class="contributor-badge badge-jv" title="John Verrone">JV</span></span>) — JV’s playlist dropped 12/19/2025</dd></div>
+    <div><dt>Fastest Track</dt><dd><em>from me to u (feat. Poppy)</em>, BABYMETAL (200 BPM, <span class="contributor-badges"><span class="contributor-badge badge-wh" title="Wes Herr">WH</span></span>)</dd></div>
+    <div><dt>Slowest Track</dt><dd><em>Chains of Love</em>, Charli xcx (68 BPM, <span class="contributor-badges"><span class="contributor-badge badge-gk" title="Greg Klingshirn">GK</span></span>)</dd></div>
+    <div><dt>Longest Track</dt><dd><em>New Threats From The Soul</em>, Ryan Davis &amp; the Roadhouse Band (9m21s, <span class="contributor-badges"><span class="contributor-badge badge-fg" title="Frank Gibase">FG</span></span>)</dd></div>
+    <div><dt>Shortest Track</dt><dd><em>Coffee In The Morning</em>, Wet (1m23s, <span class="contributor-badges"><span class="contributor-badge badge-tm" title="Trey McMillon">TM</span></span>)</dd></div>
   </dl>
 </section>
 
